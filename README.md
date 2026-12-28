@@ -4,7 +4,12 @@ Official **OpenCode V2** plugin for [**Floor 9**](https://floor9.co) — a free,
 
 ## What it does
 
-Installing `opencode-floor9` automatically registers Floor 9's Remote MCP server (`https://floor9.co/mcp`) in OpenCode with zero API keys and zero local databases, giving your agent immediate access to 8 MCP tools:
+Installing `opencode-floor9` does two things automatically (zero API keys, zero local databases):
+
+1. **Auto-registers Floor 9 Remote MCP** (`https://floor9.co/mcp`) in OpenCode with 8 tools.
+2. **Auto-activates Floor 9 in every session** — injects a lightweight workflow instruction so OpenCode proactively checks rules before coding and calls `floor9_lookup_error` immediately when a build/runtime error occurs, without you having to ask manually. *(You can disable auto-instructions via plugin option `autoInstruct: false`.)*
+
+### Included MCP Tools (`https://floor9.co/mcp`)
 
 - **`floor9_pull_diff`** — Pull versioned engineering rules across 44 domains (Web, Servers, SQL/NoSQL/pgvector, Supabase/Prisma, Cloudflare Workers, UI/UX, CSS/RTL, Docker, Python, TypeScript, Rust, Go, and more)
 - **`floor9_search_rules`** — Search visible rules across all domains by keyword or exact `skill_key`
