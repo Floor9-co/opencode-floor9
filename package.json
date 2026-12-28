@@ -1,0 +1,42 @@
+{
+  "name": "opencode-floor9",
+  "version": "1.0.0",
+  "description": "OpenCode V2 plugin that connects Floor 9 Remote MCP (400+ engineering rules, 105 error fixes, Zero-PII, no API keys).",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "mcp",
+    "floor9",
+    "ai-agents",
+    "coding-rules",
+    "error-fixes",
+    "zero-pii"
+  ],
+  "author": "Floor 9 <hello@floor9.co> (https://floor9.co)",
+  "license": "MIT",
+  "homepage": "https://floor9.co",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Floor9-co/opencode-floor9.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Floor9-co/opencode-floor9/issues"
+  },
+  "dependencies": {
+    "@opencode/plugin": "^2.6.0"
+  }
+}
