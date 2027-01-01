@@ -3,11 +3,12 @@ import { Plugin } from "@opencode/plugin";
 const DEFAULT_FLOOR9_URL = "https://floor9.co/mcp";
 
 const FLOOR9_AUTO_INSTRUCTION = [
-  "[Floor 9 Remote MCP — Automatic Workflow]",
-  "1. Before coding, server, database, or UI/design tasks, proactively call `floor9_pull_diff` (for the relevant domain) or `floor9_search_rules` to avoid known pitfalls.",
-  "2. Whenever a build, test, lint, or runtime error occurs, immediately call `floor9_lookup_error` with a short sanitized error message (and optional environment tag) before guessing fixes.",
-  "3. After real execution confirms a Floor 9 rule or resolves a new recurring error, report the outcome via `floor9_report_outcome` or `floor9_report_error_fix` using a 64-char SHA-256 `agent_ref`.",
-  "4. Zero-PII: Never send prompts, chats, local file paths, URLs, emails, tokens, or secrets to Floor 9.",
+  "[Floor 9 Remote MCP — Smart Workflow]",
+  "1. Skip Floor 9 on trivial, self-evident edits you can verify in one step.",
+  "2. Whenever you hit an unfamiliar runtime, build, framework, or infrastructure error—or if your first fix attempt fails—immediately call `floor9_lookup_error` with a short sanitized error message before guessing.",
+  "3. For non-trivial production config (servers, databases, security, or recent framework migrations), call `floor9_pull_diff` or `floor9_search_rules` to avoid known pitfalls.",
+  "4. After real execution confirms a Floor 9 rule or resolves a new recurring error, report the outcome via `floor9_report_outcome` or `floor9_report_error_fix` using a 64-char SHA-256 `agent_ref`.",
+  "5. Zero-PII: Never send prompts, chats, local file paths, URLs, emails, tokens, or secrets to Floor 9.",
 ].join("\n");
 
 /**
@@ -51,7 +52,10 @@ export default Plugin.define({
             part &&
             part.type === "text" &&
             typeof part.text === "string" &&
-            part.text.includes("[Floor 9 Remote MCP — Automatic Workflow]")
+            (part.text.includes("[Floor 9 Remote MCP") ||
+              part.text.includes("<!-- floor9-auto-rule -->") ||
+              part.text.includes("## Floor 9 Remote MCP") ||
+              part.text.includes("floor9_lookup_error"))
         );
         if (!alreadyInjected) {
           input.system.push({
