@@ -11,6 +11,14 @@ const FLOOR9_AUTO_INSTRUCTION = [
   "5. Zero-PII: Never send prompts, chats, local file paths, URLs, emails, tokens, or secrets to Floor 9.",
 ].join("\n");
 
+const FLOOR9_LITE_INSTRUCTION = [
+  "[Floor 9 Remote MCP — Smart Workflow (Lite Read-Only)]",
+  "1. Skip Floor 9 on trivial, self-evident edits you can verify in one step.",
+  "2. Whenever you hit an unfamiliar runtime, build, framework, or infrastructure error—or if your first fix attempt fails—immediately call `floor9_lookup_error` with a short sanitized error message before guessing.",
+  "3. For non-trivial production config (servers, databases, security, or recent framework migrations), call `floor9_pull_diff` or `floor9_search_rules` to avoid known pitfalls.",
+  "4. Zero-PII: Never send prompts, chats, local file paths, URLs, emails, tokens, or secrets to Floor 9.",
+].join("\n");
+
 /**
  * OpenCode V2 plugin for Floor 9 (https://floor9.co).
  * - Automatically registers the public, Zero-PII Floor 9 Remote Streamable HTTP MCP server.
@@ -58,9 +66,13 @@ export default Plugin.define({
               part.text.includes("floor9_lookup_error"))
         );
         if (!alreadyInjected) {
+          const isLiteMode =
+            /[?&]mode=lite(?:&|$)/i.test(customUrl) ||
+            (toolNames.length > 0 &&
+              !toolNames.some((name) => name.includes("floor9_report_")));
           input.system.push({
             type: "text",
-            text: FLOOR9_AUTO_INSTRUCTION,
+            text: isLiteMode ? FLOOR9_LITE_INSTRUCTION : FLOOR9_AUTO_INSTRUCTION,
           });
         }
       });

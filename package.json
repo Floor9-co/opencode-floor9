@@ -1,6 +1,6 @@
 {
   "name": "opencode-floor9",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "OpenCode V2 plugin that connects Floor 9 Remote MCP and automatically guides agents to check rules and look up error fixes (Zero-PII, no API keys).",
   "type": "module",
   "main": "./src/index.js",
